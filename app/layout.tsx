@@ -6,6 +6,7 @@ import { Header } from "@/components/header";
 import { CartDrawer } from "@/components/cart-drawer";
 import { Cursor } from "@/components/cursor";
 import { AddSheet } from "@/components/add-sheet";
+import { OutsideGarmentRail } from "@/components/outside-garment-rail";
 import { SITE } from "@/lib/site";
 
 const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"], axes: ["wdth"] });
@@ -42,11 +43,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${archivo.variable} ${bodoni.variable}`}>
       <body suppressHydrationWarning className="m-0 overflow-x-clip bg-ink font-sans text-bone antialiased [-webkit-tap-highlight-color:transparent]">
         <BagProvider>
-          <Header />
+          <OutsideGarmentRail><Header /></OutsideGarmentRail>
           {children}
           <CartDrawer />
-          <AddSheet />
-          <Cursor />
+          <OutsideGarmentRail><AddSheet /><Cursor /></OutsideGarmentRail>
         </BagProvider>
       </body>
     </html>

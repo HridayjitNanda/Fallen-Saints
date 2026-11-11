@@ -9,7 +9,9 @@ import { EASE, frame, reduced } from "@/lib/motion";
 import { useBag } from "./bag";
 
 const LINKS = [
-  { k: "pieces", label: "Pieces", href: "/#pieces" },
+  { k: "pieces", label: "Pieces", href: "/pieces" },
+  { k: "pieces2", label: "Pieces 2", href: "/pieces-2" },
+  { k: "catalogue", label: "Catalogue", href: "/pieces-4" },
   { k: "file", label: "Drop file", href: "/#file" },
   { k: "making", label: "Details", href: "/#making" },
   { k: "story", label: "Our story", href: "/our-story" },
@@ -17,11 +19,13 @@ const LINKS = [
 
 const MENU = [
   { k: "pieces", n: "01", label: "The pieces", img: PIECES[0].img, bg: "#DDD5C6", fit: "contain", pad: "10%", cap: "Four pieces — available now" },
-  { k: "file", n: "02", label: "Drop file", img: PIECES[2].img, bg: "#A23A35", fit: "contain", pad: "10%", cap: "Look closer" },
-  { k: "making", n: "03", label: "Details", img: PIECES[0].photo!, bg: "#0F0E0D", fit: "cover", pad: "0", cap: "Fabric, fit, stitch" },
-  { k: "story", n: "04", label: "Our story", img: PIECES[0].img, bg: "#ECE6DA", fit: "contain", pad: "10%", cap: "Not made to fit in" },
-  { k: "list", n: "05", label: "Next drop", img: PIECES[3].img, bg: "#CFC6B4", fit: "contain", pad: "10%", cap: "An email when it’s announced" },
-  { k: "bag", n: "06", label: "Bag", img: PIECES[1].img, bg: "#1A1817", fit: "contain", pad: "10%", cap: "What you’ve already decided" },
+  { k: "pieces2", n: "02", label: "Pieces 2", img: PIECES[1].img, bg: "#1A1817", fit: "contain", pad: "10%", cap: "The image ritual — front and back" },
+  { k: "catalogue", n: "03", label: "The catalogue", img: { src: "/mannequins/bad-influence-front.avif", w: 1024, h: 1536 }, bg: "#151310", fit: "contain", pad: "0", cap: "Drop 01 on the model" },
+  { k: "file", n: "04", label: "Drop file", img: PIECES[2].img, bg: "#A23A35", fit: "contain", pad: "10%", cap: "Look closer" },
+  { k: "making", n: "05", label: "Details", img: PIECES[0].photo!, bg: "#0F0E0D", fit: "cover", pad: "0", cap: "Fabric, fit, stitch" },
+  { k: "story", n: "06", label: "Our story", img: PIECES[0].img, bg: "#ECE6DA", fit: "contain", pad: "10%", cap: "Not made to fit in" },
+  { k: "list", n: "07", label: "Next drop", img: PIECES[3].img, bg: "#CFC6B4", fit: "contain", pad: "10%", cap: "An email when it’s announced" },
+  { k: "bag", n: "08", label: "Bag", img: PIECES[1].img, bg: "#1A1817", fit: "contain", pad: "10%", cap: "What you’ve already decided" },
 ] as const;
 
 export function Header() {
@@ -93,7 +97,8 @@ export function Header() {
     e.preventDefault();
     setMenu(false);
     if (k === "bag") { setTimeout(() => setOpen(true), 300); return; }
-    if (k === "story") { router.push("/our-story"); return; }
+    const route = LINKS.find(link => link.k === k && !link.href.startsWith("/#"));
+    if (route) { router.push(route.href); return; }
     setTimeout(() => { const t = document.getElementById(k); if (t) t.scrollIntoView({ behavior: reduced() ? "auto" : "smooth" }); else router.push(`/#${k}`); }, 250);
   };
 
@@ -142,7 +147,7 @@ export function Header() {
         <div className="grid min-h-0 flex-1 grid-cols-1 gap-[clamp(20px,4vw,64px)] px-gut py-[clamp(10px,3vh,40px)] tab:grid-cols-[1.15fr_1fr]">
           <nav aria-label="Index" className="flex flex-col justify-center border-t border-bone/15">
             {MENU.map((m, i) => (
-              <Link key={m.k} href={m.k === "story" ? "/our-story" : `/#${m.k === "bag" ? "top" : m.k}`} onClick={(e) => go(e, m.k)} onMouseEnter={() => setHov(i)} onFocus={() => setHov(i)}
+              <Link key={m.k} href={LINKS.find(link => link.k === m.k)?.href ?? `/#${m.k === "bag" ? "top" : m.k}`} onClick={(e) => go(e, m.k)} onMouseEnter={() => setHov(i)} onFocus={() => setHov(i)}
                 className="group flex items-baseline gap-[clamp(14px,2vw,28px)] overflow-hidden border-b border-bone/15 py-[clamp(6px,1.2vh,14px)] hover:opacity-100">
                 <span className="label w-7 flex-none text-stone">{m.n}</span>
                 <span data-mlink="" className="display block text-[17vw] leading-[.86] transition-[transform,color] duration-500 ease-out-expo group-hover:translate-x-[18px] group-hover:text-acid tab:text-[min(8.4vw,13vh)]">
